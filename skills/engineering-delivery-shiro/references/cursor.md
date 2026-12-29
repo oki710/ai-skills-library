@@ -57,7 +57,7 @@ Custom subagentの新規ファイル作成は設定変更である。既存Agent
 
 短い修正ではProject化しない。subscription、定期監視、Slack/PRトリガー等はユーザーが明示的に依頼した場合だけ使う。利用可否はCloud Agents、契約、Privacy Mode等に依存する。
 
-## Grok 4.7
+## 長時間作業向けモデル（Grok 4.7等）
 
 2026-10-27時点でCursor公式はGrok 4.7を難しく長時間のcoding / knowledge work向けflagshipとして案内している。実際にGrok 4.7が選択されている場合:
 

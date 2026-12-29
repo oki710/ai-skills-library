@@ -18,11 +18,14 @@
 
 ## 使い方
 
+- [Cursor・Codex共通の導入手順](docs/cursor-quickstart.md)：1つの配置先、ドライラン、重複チェック、Cloud Agentsの扱い。
+- [発火と意図の確認表](docs/activation-checks.md)：5スキルの使い分け、明示呼出、自動選択、実行境界。
+
 ### Cursorでプロンプト改善太郎を使う
 
-`skills/prompt-optimizer/` をフォルダーごと、作業プロジェクトの `.cursor/skills/prompt-optimizer/` へ配置します。Agentの `/` メニューから `prompt-optimizer` を選び、改善したい原案を渡してください。
+`skills/prompt-optimizer/` をフォルダーごと、作業プロジェクトの `.agents/skills/prompt-optimizer/`（Cursor専用なら `.cursor/skills/prompt-optimizer/`）へ配置します。Agentの `/` メニューから `prompt-optimizer` を選び、改善したい原案を渡してください。
 
-[Cursor向けの導入手順・使用例・確認範囲](docs/cursor-prompt-optimizer.md)を参照してください。2026-10-27の公式情報とLoop Engineeringの考え方を反映しています。配布版の構造と内容を検証し、Cursor実機での動作確認は未実施です。
+[Cursor向けの導入手順・使用例・確認範囲](docs/cursor-prompt-optimizer.md)を参照してください。Loop Engineeringの考え方と、2026-12-29に再確認した配置・発火仕様を反映しています。配布版の構造と内容を検証し、Cursor実機での動作確認は未実施です。
 
 ### 1. リポジトリを取得する
 
@@ -33,13 +36,24 @@ cd ai-skills-library
 
 ### 2. 必要なスキルを共通パスへコピーする
 
-このリポジトリの `skills/` は配布用の正本です。CodexとGemini CLIの共通パスとして使える `.agents/skills/` へ、必要なスキルだけをコピーします。
+Cursor・Codex・Gemini CLIで共有する場合は、プロジェクトに1組だけ配置します。以下のスクリプトは既定でドライランです。確認後に `--apply` を加えてください。
+
+```sh
+python scripts/install_skills.py --project /path/to/project prompt-optimizer prompt-improver-saburo engineering-delivery-shiro
+```
+
+Windows PowerShellでも同じコマンドを使用でき、`--project` に既存のプロジェクトのパスを引用符付きで指定します。ユーザー領域に置く場合は下記の手動例を使用します（既存フォルダとの差分・重複を確認してからコピーすること）。
+
+このリポジトリの `skills/` は配布用の正本です。Cursor・Codex・Gemini CLIの共通パスとして使える `.agents/skills/` へ、必要なスキルだけをコピーします。
 
 macOS / Linux:
 
 ```sh
 mkdir -p ~/.agents/skills
-cp -R skills/japanese-text-editor ~/.agents/skills/
+# 既存フォルダーがある場合はコピーせず、差分を点検する
+if [ ! -e ~/.agents/skills/japanese-text-editor ] && [ ! -L ~/.agents/skills/japanese-text-editor ]; then
+  cp -R skills/japanese-text-editor ~/.agents/skills/
+fi
 ```
 
 Windows PowerShell:
@@ -47,14 +61,17 @@ Windows PowerShell:
 ```powershell
 $userProfile = [Environment]::GetFolderPath('UserProfile')
 New-Item -ItemType Directory -Force "$userProfile\.agents\skills" | Out-Null
-Copy-Item -Recurse skills\japanese-text-editor "$userProfile\.agents\skills\"
+$destination = Join-Path $userProfile '.agents\skills\japanese-text-editor'
+if (-not (Test-Path -LiteralPath $destination)) {
+    Copy-Item -Recurse -LiteralPath 'skills\japanese-text-editor' -Destination $destination
+}
 ```
 
 ほかの配置方法と対応範囲は、[互換性ガイド](docs/compatibility.md)をご覧ください。
 
 ### Cursorで添削次郎を使う
 
-[導入ガイド](docs/cursor-tensaku-jiro.md)から、Skill版または手動Rule版を選べます。2026-10-07にCursor公式資料を再確認し、必要時の呼び出し、継続添削用Custom Mode、対象範囲の限定に対応しています。Cursor実機での動作は未検証です。
+[導入ガイド](docs/cursor-tensaku-jiro.md)から、Skill版または手動Rule版を選べます。2026-12-29にCursorのSkills配置・発火仕様を再確認し、必要時の呼び出し、継続添削用Custom Mode、対象範囲の限定に対応しています。Cursor実機での動作は未検証です。
 
 ## 新しいスキルを作る
 
@@ -75,7 +92,7 @@ python scripts/validate_skills.py skills templates/skill-template
 python -m unittest discover -s tests -v
 ```
 
-検証では、必須frontmatter、名前、フォルダ名との一致、descriptionの長さ、本文の有無を確認します。同じ検証は、pushとpull requestのGitHub Actionsでも実行されます。
+検証では、必須frontmatter、名前、フォルダ名との一致、descriptionの長さ、本文の有無、参照資料、手動Ruleとの内容一致、新規配置時の原本一致と既存配置保護を確認します。同じ検証は、pushとpull requestのGitHub Actionsでも実行されます。
 
 ## 公開時の安全ルール
 

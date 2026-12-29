@@ -15,7 +15,7 @@
 
 ### Cursor
 
-作業プロジェクトの `.cursor/skills/` に、次の2フォルダーを配置します。
+作業プロジェクトの `.agents/skills/`（Cursor専用なら `.cursor/skills/`）に次の2フォルダーを配置します。共通パスの安全な導入手順は[こちら](cursor-quickstart.md)。以下はCursor専用パスの例です。
 
 - `.cursor/skills/prompt-improver-saburo/`
 - `.cursor/skills/engineering-delivery-shiro/`
@@ -32,7 +32,7 @@ Agentチャットで `/` を入力し、`prompt-improver-saburo` を選択して
 
 旧版の `engineering-delivery-saburo` は **`engineering-delivery-shiro`（開発実行四郎）へリネーム**しました。
 
-Cursorへ旧フォルダーを配置済みの場合は、新しい `.cursor/skills/engineering-delivery-shiro/` を配置した後、旧 `.cursor/skills/engineering-delivery-saburo/` を削除してください。両方を残すと同じ用途のSkillが重複して検出される可能性があります。削除前に独自のローカル変更がないか差分を確認してください。
+Cursorなどへ旧フォルダーを配置済みの場合は、ローカル変更がないか差分を確認し、旧スキルのコピーを検出対象外へ退避してください。独自変更は確認・統合した上で、退避または無効化が完了してから新スキルを配置します。新旧両方を検出範囲に残すと重複する可能性があります。
 
 ## 依頼例
 

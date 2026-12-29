@@ -52,7 +52,7 @@ format、secret scan、PII検査、危険な書込みのgateなど、毎回同�
 
 短い修正では使わない。Cloud Agentsや契約条件、Privacy Mode等で利用可否が変わるため、未確認の環境へ前提化しない。subscriptionや定期処理もユーザーが依頼した場合だけ設計する。
 
-## Grok 4.7
+## 長時間作業向けモデル（Grok 4.7等）
 
 2026-10-27時点でCursor公式はGrok 4.7を、難しく長時間のcoding / knowledge work向けモデルとして案内している。Grok 4.7が実際に選択されている場合は:
 
