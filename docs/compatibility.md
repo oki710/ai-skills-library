@@ -1,6 +1,6 @@
 # 互換性ガイド
 
-このリポジトリは、[Agent Skills仕様](https://agentskills.io/specification)に沿った `SKILL.md` を配布します。共通ガイドの確認日は2026年9月2日、Cursorの追記・確認日は2026年10月7日です。
+このリポジトリは、[Agent Skills仕様](https://agentskills.io/specification)に沿った `SKILL.md` を配布します。共通ガイドの初回確認日は2026年9月2日、Cursor・CodexのSkills/Rules関連の再確認日は2026年12月29日です。
 
 ## 共通形式
 
@@ -30,7 +30,7 @@ skill-name/
 
 ## ChatGPT / Codex
 
-[OpenAIの公式資料](https://learn.chatgpt.com/docs/build-skills)では、Codexがリポジトリ内とユーザー領域の `.agents/skills/` を読み込みます。スキルは明示的な指定、または `description` と依頼内容の一致によって選ばれます。
+[OpenAIの公式資料](https://learn.chatgpt.com/docs/build-skills)では、Codexがリポジトリ内とユーザー領域の `.agents/skills/` を読み込みます。明示呼出にはChatGPTのスキル候補、Codex CLI/IDEの `$` や `/skills` を利用できます。Codex CLI 0.176.0以降は初期一覧でdescriptionを既定で省くため、名前で伝わりにくい用途は明示的に選びます。自動選択はモデル・設定で異なります。
 
 配置例:
 
@@ -55,6 +55,9 @@ Webやモバイルを含む広い配布には、OpenAIはプラグインとし�
 対話セッションでは `/skills list` で検出状況を確認できます。追加したスキルが表示されない場合は `/skills reload` を実行します。ワークスペース内のスキルを使うには、そのフォルダが信頼済みである必要があります。
 
 ## Cursor
+
+[共通導入手順](cursor-quickstart.md)を推奨します。プロジェクトの `.agents/skills/` を正本の配布先とし、Cursor専用機能を使う場合だけ `.cursor/skills/` を選びます。両方は導入しません。
+
 
 [公式のSkills資料](https://cursor.com/docs/skills)では、プロジェクト内の `.cursor/skills/` と `.agents/skills/` を読み込みます。両方へ同じスキルを置かず、配置先を1つ選んでください。`/` の候補から手動呼び出しができます。対応画面では、[Custom Mode](https://cursor.com/docs/agent/prompting)として継続適用する方法もあります。
 
